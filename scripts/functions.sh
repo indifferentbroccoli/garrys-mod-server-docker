@@ -93,7 +93,7 @@ do_create_backup() {
     done
 
     if (( ${#existing_directories[@]} == 0 )); then
-        echo "Nothing to back up yet, skipping"
+        LogWarn "Nothing to back up yet, skipping"
         return 0
     fi
 
@@ -103,7 +103,7 @@ do_create_backup() {
         mv "$BACKUP_DIR/$name.tmp" "$BACKUP_DIR/$name"
     else
         rm -f "$BACKUP_DIR/$name.tmp"
-        echo "WARN: backup failed" >&2
+        LogError "WARN: backup failed" >&2
         return 1
     fi
 }
