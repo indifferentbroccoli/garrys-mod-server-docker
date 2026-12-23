@@ -1,0 +1,16 @@
+---
+services:
+  garrys-mod:
+    platform: linux/amd64
+    image: indifferentbroccoli/garrys-mod-server-docker
+    restart: unless-stopped
+    container_name: garrys-mod
+    stop_grace_period: 30s
+    ports:
+      - 27015:27015/tcp
+      - 27015:27015/udp
+      - 27020:27020/udp
+    env_file:
+      - .env
+    volumes:
+      - ./garrys-mod:/home/steam/garrys-mod
